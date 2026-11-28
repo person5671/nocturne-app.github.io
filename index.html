@@ -3,160 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nocturne · desktop music skin for Windows</title>
-<meta name="description" content="A fullscreen desktop skin for Spotify, YouTube, YouTube Music and SoundCloud on Windows. Big clock, synced lyrics, visualizer, music video backgrounds and more.">
+<title>Nocturne · your music, as your desktop</title>
+<meta name="description" content="Nocturne turns your Windows screen into a fullscreen music skin for Spotify, YouTube, YouTube Music and SoundCloud: big clock, synced lyrics, visualizer, music-video backgrounds and more. Free.">
+<meta property="og:title" content="Nocturne · your music, as your desktop">
+<meta property="og:description" content="A fullscreen music skin for Windows. Free download.">
+<meta property="og:image" content="real-2.jpg">
+<meta name="theme-color" content="#08070a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0910;
-    --fg: #f4f1fa;
-    --muted: rgb(244 241 250 / 0.62);
-    --faint: rgb(244 241 250 / 0.1);
-    --accent: #c9a7ff;
-    --accent2: #ff8fb8;
+    --bg: #08070a;
+    --bg2: #0f0d12;
+    --fg: #f6f2ea;
+    --muted: rgb(246 242 234 / 0.62);
+    --dim: rgb(246 242 234 / 0.4);
+    --line: rgb(246 242 234 / 0.09);
+    --gold: #e8c26b;
+    --gold2: #f6dfa4;
+    --gold-deep: #b98a2f;
+    --glass: rgb(255 255 255 / 0.045);
+    --radius: 22px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
     font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased; line-height: 1.55;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: inherit; }
-  .glow {
-    position: fixed; inset: -20vh -10vw auto; height: 90vh; pointer-events: none; z-index: 0;
-    background: radial-gradient(50% 60% at 30% 30%, rgb(201 167 255 / 0.28), transparent 70%),
-                radial-gradient(40% 50% at 75% 20%, rgb(255 143 184 / 0.2), transparent 70%);
-    filter: blur(20px);
+  img, video { display: block; max-width: 100%; }
+  .display { font-family: Sora, Inter, sans-serif; letter-spacing: -0.035em; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .gold-text { background: linear-gradient(100deg, var(--gold2), var(--gold) 45%, var(--gold-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed; inset: 14px 0 auto; z-index: 50; pointer-events: none;
   }
-  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; text-decoration: none; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  nav .links a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
-  nav .links a:hover { color: var(--fg); }
-  header { text-align: center; padding: 64px 0 40px; }
-  h1 { font-size: clamp(38px, 6.5vw, 72px); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 700; }
-  h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 32px; }
-  .cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .nav-inner {
+    pointer-events: auto; width: min(1180px, 100% - 28px); margin: 0 auto;
+    display: flex; align-items: center; gap: 18px; padding: 10px 12px 10px 18px;
+    border-radius: 999px; border: 1px solid transparent;
+    transition: background .4s, border-color .4s, backdrop-filter .4s;
+  }
+  nav.scrolled .nav-inner { background: rgb(14 12 16 / 0.72); border-color: var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Sora, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .nav-links { display: flex; gap: 26px; margin-left: auto; font-size: 14.5px; }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--fg); }
+
+  /* ---------- buttons ---------- */
   .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
-    font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .2s, box-shadow .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 15.5px;
+    text-decoration: none; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s;
+    white-space: nowrap;
   }
-  .btn.primary { background: var(--fg); color: #111; box-shadow: 0 10px 40px -10px rgb(201 167 255 / 0.7); }
-  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 50px -10px rgb(201 167 255 / 0.9); }
-  .btn.ghost { border: 1px solid var(--faint); color: var(--fg); background: rgb(255 255 255 / 0.04); }
-  .btn.ghost:hover { background: rgb(255 255 255 / 0.08); }
-  .note { margin-top: 14px; font-size: 13px; color: var(--muted); }
-  .hero-shot {
-    margin: 48px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--faint);
-    box-shadow: 0 40px 120px -30px rgb(201 167 255 / 0.45);
+  .btn-gold {
+    color: #1a1406; background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #d6a948);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 12px 40px -12px rgb(232 194 107 / 0.75);
   }
-  .hero-shot video, .hero-shot img { display: block; width: 100%; height: auto; }
-  section { padding: 80px 0 20px; }
-  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.025em; margin: 0 0 10px; text-align: center; }
-  .sub { text-align: center; color: var(--muted); margin: 0 auto 40px; max-width: 560px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { padding: 22px; border-radius: 16px; background: rgb(255 255 255 / 0.035); border: 1px solid var(--faint); }
-  .card h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 18px 50px -12px rgb(232 194 107 / 0.95); }
+  .btn-ghost { color: var(--fg); background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.14); backdrop-filter: blur(10px); }
+  .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
+  .btn-sm { padding: 10px 18px; font-size: 14px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); filter: blur(1.5px) saturate(1.1) brightness(0.72); }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgb(8 7 10 / 0.6) 0%, rgb(8 7 10 / 0.2) 28%, rgb(8 7 10 / 0.5) 55%, var(--bg) 100%),
+      linear-gradient(90deg, rgb(8 7 10 / 0.85) 0%, rgb(8 7 10 / 0.35) 45%, transparent 75%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 0 9vh; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px;
+    background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.12); backdrop-filter: blur(10px);
+    font-size: 13px; color: var(--muted); margin-bottom: 26px;
+  }
+  .eyebrow b { background: var(--gold); color: #1a1406; font-size: 11px; padding: 2px 8px; border-radius: 999px; letter-spacing: .02em; }
+  h1 { font-size: clamp(46px, 8.4vw, 118px); line-height: 0.95; margin: 0 0 24px; font-weight: 700; }
+  h1 .serif { font-size: 1.08em; display: inline-block; padding-right: .06em; }
+  .hero p.lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 560px; margin: 0 0 34px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .meta { margin-top: 20px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--dim); }
+  .meta span::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); margin-right: 8px; vertical-align: middle; opacity: .8; }
+  .scroll-hint { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); width: 24px; height: 38px; border: 1.5px solid rgb(255 255 255 / 0.3); border-radius: 14px; }
+  .scroll-hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--gold); animation: wheel 1.8s infinite; }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+  /* ---------- sources strip ---------- */
+  .sources { border-block: 1px solid var(--line); background: var(--bg2); }
+  .sources .wrap { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 52px); flex-wrap: wrap; padding: 26px 0; }
+  .sources small { color: var(--dim); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; }
+  .src { display: flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 500; font-size: 15px; }
+  .src i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(80px, 12vw, 150px) 0 0; }
+  .kicker { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  h2 { font-size: clamp(34px, 5vw, 62px); line-height: 1.02; margin: 0 0 18px; font-weight: 700; }
+  .section-head { max-width: 720px; margin-bottom: clamp(44px, 6vw, 72px); }
+  .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* showcase rows */
+  .row { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(70px, 10vw, 130px); }
+  .row.flip { grid-template-columns: 1fr 1.35fr; }
+  .row.flip .media { order: 2; }
+  .media { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9), 0 30px 90px -50px rgb(232 194 107 / 0.35); }
+  .media img { width: 100%; height: auto; }
+  .media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); pointer-events: none; }
+  .copy h3 { font-size: clamp(26px, 3vw, 38px); line-height: 1.08; margin: 0 0 14px; font-weight: 700; }
+  .copy p { color: var(--muted); font-size: 17px; margin: 0 0 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 7px 13px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--muted); }
+  .chip kbd { font-family: inherit; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: rgb(255 255 255 / 0.1); color: var(--fg); margin-left: 2px; }
+  .mini-float { position: absolute; right: 4%; bottom: 6%; width: 46%; max-width: 380px; border-radius: 22px; box-shadow: 0 24px 60px -10px rgb(0 0 0 / 0.85); }
+
+  /* feature grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { position: relative; padding: 28px 26px; border-radius: var(--radius); background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02)); border: 1px solid var(--line); overflow: hidden; transition: border-color .3s, transform .3s; }
+  .card:hover { border-color: rgb(232 194 107 / 0.35); transform: translateY(-3px); }
+  .card::before { content: ""; position: absolute; width: 180px; height: 180px; right: -60px; top: -60px; background: radial-gradient(circle, rgb(232 194 107 / 0.14), transparent 70%); }
+  .icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgb(232 194 107 / 0.12); color: var(--gold); margin-bottom: 18px; }
+  .icon svg { width: 22px; height: 22px; }
+  .card h4 { margin: 0 0 6px; font-size: 17px; font-family: Sora, sans-serif; font-weight: 600; letter-spacing: -0.015em; }
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .card .ic { font-size: 22px; margin-bottom: 10px; display: block; color: var(--accent); }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-  .shots figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--faint); background: #000; }
-  .shots img { display: block; width: 100%; height: auto; }
-  .shots figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); background: rgb(255 255 255 / 0.03); }
-  .sources { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-  .pill { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--faint); font-size: 14px; color: var(--muted); }
-  ol.steps { max-width: 640px; margin: 0 auto; padding-left: 22px; color: var(--muted); }
-  ol.steps li { margin-bottom: 10px; }
-  ol.steps b { color: var(--fg); }
-  footer { padding: 70px 0 40px; text-align: center; color: var(--muted); font-size: 13.5px; }
+
+  /* install */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+  .step { padding: 30px 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--glass); }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: Sora, sans-serif; font-weight: 700; color: #1a1406; background: linear-gradient(180deg, var(--gold2), var(--gold)); margin-bottom: 18px; }
+  .step h4 { margin: 0 0 6px; font-size: 17px; font-family: Sora, sans-serif; font-weight: 600; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .step b { color: var(--fg); font-weight: 600; }
+
+  /* faq */
+  .faq { max-width: 820px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-size: 18px; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 26px; font-weight: 300; color: var(--gold); transition: transform .3s; line-height: 1; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 22px; color: var(--muted); max-width: 680px; }
+
+  /* final cta */
+  .final { position: relative; margin-top: clamp(90px, 12vw, 150px); padding: clamp(70px, 10vw, 120px) 0; overflow: hidden; text-align: center; border-top: 1px solid var(--line); }
+  .final .bgimg { position: absolute; inset: 0; background: url(poster.jpg) center / cover; opacity: .28; filter: blur(30px) saturate(1.3); transform: scale(1.2); }
+  .final::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 50%, transparent, var(--bg) 85%); }
+  .final .wrap { position: relative; z-index: 1; }
+  .final h2 { font-size: clamp(40px, 6.4vw, 84px); }
+  .final p { color: var(--muted); font-size: 18px; margin: 0 auto 34px; max-width: 520px; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--dim); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .scroll-hint::after { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 900px) {
+    .row, .row.flip { grid-template-columns: 1fr; }
+    .row.flip .media { order: 0; }
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .nav-links a:not(.keep) { display: none; }
+  }
   @media (max-width: 600px) {
-    nav .links a:not(.gh) { display: none; }
-    header { padding-top: 36px; }
-    section { padding-top: 60px; }
+    .wrap { width: calc(100% - 32px); }
+    .grid, .steps { grid-template-columns: 1fr; }
+    .hero-content { padding-bottom: 12vh; }
+    .hero::after { background: linear-gradient(180deg, rgb(8 7 10 / 0.5) 0%, rgb(8 7 10 / 0.3) 35%, rgb(8 7 10 / 0.85) 70%, var(--bg) 100%); }
+    .cta .btn { width: 100%; }
+    .nav-links { gap: 14px; }
+    .scroll-hint { display: none; }
   }
 </style>
 </head>
-<body>
-<div class="glow"></div>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#"><img src="icon.svg" alt="">Nocturne</a>
-    <div class="links">
+<body class="no-js">
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><img src="icon.svg" alt="">Nocturne</a>
+    <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#install">Install</a>
-      <a class="gh" href="Nocturne_0.1.0_x64-setup.exe" download>Download</a>
+      <a href="#faq">FAQ</a>
     </div>
-  </nav>
+    <a class="btn btn-gold btn-sm" href="Nocturne_0.1.0_x64-setup.exe" download>Download</a>
+  </div>
+</nav>
 
-  <header>
-    <h1>Your music,<br><span>as your desktop.</span></h1>
-    <p class="lead">Nocturne turns your Windows screen into a fullscreen music skin with a big clock, synced lyrics, a visualizer and the song's music video behind it all. It works with the apps you already use.</p>
+<header class="hero" id="top">
+  <img class="poster" src="poster.jpg" alt="">
+  <video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="wrap hero-content">
+    <div class="eyebrow"><b>NEW</b> Music videos, karaoke and Discord status</div>
+    <h1 class="display">Your music.<br><span class="serif gold-text">Your desktop.</span></h1>
+    <p class="lead">Nocturne turns your Windows screen into a living, fullscreen music skin: a huge clock, lyrics that follow the song, and the music video playing behind it all.</p>
     <div class="cta">
-      <a class="btn primary" href="Nocturne_0.1.0_x64-setup.exe" download>
+      <a class="btn btn-gold" href="Nocturne_0.1.0_x64-setup.exe" download>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
         Download for Windows
       </a>
-      <a class="btn ghost" href="#features">See what it does</a>
+      <a class="btn btn-ghost" href="#features">See what it does</a>
     </div>
-    <div class="note">Free · Windows 10 and 11</div>
-    <div class="hero-shot"><video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline width="1280" height="720" aria-label="Nocturne playing a song with its music video in the background"></video></div>
-  </header>
+    <div class="meta"><span>Free</span><span>Version 0.1.0</span><span>2.5 MB</span><span>Windows 10 &amp; 11</span></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
 
-  <section>
-    <h2>Plays nice with</h2>
-    <p class="sub">Nocturne reads what Windows is playing, so there's nothing to set up.</p>
-    <div class="sources">
-      <span class="pill">Spotify</span><span class="pill">Spotify Web Player</span><span class="pill">YouTube</span><span class="pill">YouTube Music</span><span class="pill">SoundCloud</span>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>Everything on one screen</h2>
-    <p class="sub">Turn on only what you want in Settings.</p>
-    <div class="grid">
-      <div class="card"><span class="ic">◐</span><h3>Clock and synced lyrics</h3><p>A huge clock with the current lyric line underneath, timed to the song.</p></div>
-      <div class="card"><span class="ic">▮▮▮</span><h3>Audio visualizer</h3><p>Bars, wave or ring styles that react to whatever your PC is playing.</p></div>
-      <div class="card"><span class="ic">♪</span><h3>Karaoke mode</h3><p>Press K for full-screen lyrics that fill in as the song plays.</p></div>
-      <div class="card"><span class="ic">▶</span><h3>Music video background</h3><p>The song's official video plays muted behind everything.</p></div>
-      <div class="card"><span class="ic">☁</span><h3>Weather and calendar</h3><p>Local weather and this month's calendar in the corners.</p></div>
-      <div class="card"><span class="ic">◩</span><h3>Mini player</h3><p>Shrink to a small always-on-top player when you need your desktop back.</p></div>
-      <div class="card"><span class="ic">◎</span><h3>Discord status</h3><p>Show what you're listening to on your Discord profile.</p></div>
-      <div class="card"><span class="ic">✦</span><h3>Themes and stats</h3><p>Five looks, artist-photo backgrounds, listening stats and a sleep timer.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>A closer look</h2>
-    <p class="sub">&nbsp;</p>
-    <div class="shots">
-      <figure><img src="real-2.jpg" alt="Music video playing behind the clock and lyrics" loading="lazy"><figcaption>Music video background with live lyrics</figcaption></figure>
-      <figure><img src="real-1.jpg" alt="Nocturne with a playlist open" loading="lazy"><figcaption>Your playlists, right on the desktop</figcaption></figure>
-      <figure><img src="shot-karaoke.jpg" alt="Karaoke lyrics view" loading="lazy"><figcaption>Karaoke lyrics</figcaption></figure>
-      <figure><img src="shot-stats.jpg" alt="Listening stats panel" loading="lazy"><figcaption>Listening stats</figcaption></figure>
-      <figure><img src="shot-settings.jpg" alt="Settings panel" loading="lazy"><figcaption>Settings</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="install">
-    <h2>Install in a minute</h2>
-    <p class="sub">&nbsp;</p>
-    <ol class="steps">
-      <li>Click <a href="Nocturne_0.1.0_x64-setup.exe" download><b>Download for Windows</b></a> to get <b>Nocturne_0.1.0_x64-setup.exe</b> (2.5 MB).</li>
-      <li>Run it. Windows may show "Windows protected your PC" because the app isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>Play something in Spotify, YouTube or SoundCloud. Press <b>Ctrl+Alt+M</b> any time to show or hide the skin.</li>
-    </ol>
-  </section>
-
-  <footer>
-    © 2026 Nocturne. All rights reserved.<br>
-    Nocturne is an independent project and isn't affiliated with Spotify, YouTube, SoundCloud or Discord.
-  </footer>
+<div class="sources">
+  <div class="wrap">
+    <small>Works with</small>
+    <span class="src"><i style="background:#1ed760"></i>Spotify</span>
+    <span class="src"><i style="background:#ff0033"></i>YouTube</span>
+    <span class="src"><i style="background:#ff4e45"></i>YouTube Music</span>
+    <span class="src"><i style="background:#ff5500"></i>SoundCloud</span>
+  </div>
 </div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Features</div>
+      <h2 class="display">Made to be <span class="serif gold-text">looked at.</span></h2>
+      <p>Play music the way you already do. Nocturne notices on its own and turns your screen into something worth leaving on.</p>
+    </div>
+
+    <div class="row reveal">
+      <div class="media"><img src="real-2.jpg" alt="Nocturne with a music video playing behind the clock and lyrics" loading="lazy"></div>
+      <div class="copy">
+        <div class="kicker">Music video background</div>
+        <h3 class="display">The video plays behind everything.</h3>
+        <p>Nocturne finds the official music video for whatever's playing and runs it, muted and in sync, behind the clock and lyrics.</p>
+        <div class="chips"><span class="chip">Stays in sync</span><span class="chip">Follows play and pause</span><span class="chip">Falls back to the cover</span></div>
+      </div>
+    </div>
+
+    <div class="row flip reveal">
+      <div class="media">
+        <img src="real-1.jpg" alt="Nocturne showing a playlist next to a cover-flow carousel" loading="lazy">
+        <img class="mini-float" src="shot-mini.png" alt="The mini player" loading="lazy">
+      </div>
+      <div class="copy">
+        <div class="kicker">Your library, on display</div>
+        <h3 class="display">Covers, playlists and a mini player.</h3>
+        <p>Flip through recent songs in a 3D cover carousel, open your Spotify playlists on the side, or shrink everything into a small player that stays on top.</p>
+        <div class="chips"><span class="chip">Cover flow</span><span class="chip">Spotify playlists</span><span class="chip">Always-on-top mini player</span></div>
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="media"><img src="shot-karaoke.jpg" alt="Full-screen karaoke lyrics" loading="lazy"></div>
+      <div class="copy">
+        <div class="kicker">Lyrics</div>
+        <h3 class="display">Sing along, word by word.</h3>
+        <p>The current line sits right under the clock. Press <b>K</b> for full-screen karaoke that fills in as the song plays.</p>
+        <div class="chips"><span class="chip">Synced lyrics</span><span class="chip">Karaoke mode <kbd>K</kbd></span></div>
+      </div>
+    </div>
+
+    <div class="row flip reveal">
+      <div class="media"><img src="shot-ring.jpg" alt="Ring visualizer around the album cover" loading="lazy"></div>
+      <div class="copy">
+        <div class="kicker">Visualizer</div>
+        <h3 class="display">It moves with the beat.</h3>
+        <p>Bars, a glowing wave or a ring around the cover. They react to whatever your PC is playing, in the colors of the album art.</p>
+        <div class="chips"><span class="chip">Bars</span><span class="chip">Wave</span><span class="chip">Ring</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 18z"/></svg></div>
+        <h4>Weather and calendar</h4><p>Local weather and the month at a glance, tucked into the corners.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
+        <h4>Discord status</h4><p>Show friends what you're listening to. One switch, nothing to set up.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M7 9h.01M9 6.5h.01M14 6h.01M17 9h.01"/></svg></div>
+        <h4>Five themes</h4><p>Aurora, Minimal, Neon, Serif and Retro. Colors follow the album art.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <h4>Listening stats</h4><p>Your top songs, top artists and where you listen most.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
+        <h4>Sleep timer</h4><p>Fades the music out gently and pauses, after a set time or at the end of the song.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h4>Wallpaper mode</h4><p>Pin it behind your desktop icons, and hide or show it with <b>Ctrl + Alt + M</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="section-head center reveal" style="text-align:center">
+      <div class="kicker">Install</div>
+      <h2 class="display">Ready in <span class="serif gold-text">a minute.</span></h2>
+      <p>A quick tour shows you around the first time you open it.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>Download</h4><p>Get <b>Nocturne_0.1.0_x64-setup.exe</b> (2.5 MB) from the button below.</p></div>
+      <div class="step reveal"><h4>Run the installer</h4><p>If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. That shows up because the app is new and not signed yet.</p></div>
+      <div class="step reveal"><h4>Press play</h4><p>Play something in Spotify, YouTube, YouTube Music or SoundCloud, and Nocturne picks it up by itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal" style="text-align:center">
+      <div class="kicker">FAQ</div>
+      <h2 class="display">Questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Is it free?</summary><p>Yes. Nocturne is free to download and use.</p></details>
+      <details><summary>Do I need to sign in to anything?</summary><p>No. Nocturne reads what Windows says is playing, so it works with Spotify, YouTube, YouTube Music and SoundCloud right away. Signing in to Spotify is optional, and only adds search, your playlists and likes.</p></details>
+      <details><summary>Will it slow down my PC?</summary><p>It's a small app (2.5 MB). The visualizer and music-video background use a little more power, and you can turn either off in Settings.</p></details>
+      <details><summary>Why does Windows warn me when I install it?</summary><p>Windows shows that warning for new apps that aren't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+      <details><summary>Does it work on Mac or Linux?</summary><p>Not yet. Nocturne is Windows 10 and 11 only for now.</p></details>
+      <details><summary>What does it collect about me?</summary><p>Nothing is sent to us. Your settings and listening history stay on your own PC. Nocturne looks up lyrics, weather, artist photos and music videos from public services while you use it.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="bgimg" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <h2 class="display">Turn your screen into <span class="serif gold-text">the show.</span></h2>
+    <p>Free for Windows 10 and 11. Installs in seconds.</p>
+    <a class="btn btn-gold" href="Nocturne_0.1.0_x64-setup.exe" download>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
+      Download Nocturne
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nocturne. All rights reserved.</span>
+    <span>Not affiliated with Spotify, YouTube, SoundCloud or Discord.</span>
+  </div>
+</footer>
+
+<script>
+  document.body.classList.remove("no-js");
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    if (el.classList.contains("card") || el.classList.contains("step")) el.style.transitionDelay = (i % 3) * 90 + "ms";
+    io.observe(el);
+  });
+</script>
 </body>
 </html>
