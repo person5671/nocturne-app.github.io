@@ -2,7 +2,7 @@
 
 A fullscreen "desktop skin" music player for Windows. Works with Spotify, YouTube, YouTube Music and SoundCloud.
 
-**[Download the latest version](https://github.com/person5671/nocturne-app/raw/main/Nocturne_0.1.0_x64-setup.exe)** · [Website]([https://person5671.github.io/nocturne-app/])
+**[Download the latest version](https://github.com/person5671/nocturne-app/raw/main/Nocturne_0.1.0_x64-setup.exe)** · [Website](https://person5671.github.io/nocturne-app/)
 
 ![Nocturne](real-2.jpg)
 
