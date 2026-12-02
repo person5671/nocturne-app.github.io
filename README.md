@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="128" alt="Nocturne logo"></p>
+
 # Nocturne
 
 A fullscreen "desktop skin" music player for Windows. Works with Spotify, YouTube, YouTube Music and SoundCloud.
